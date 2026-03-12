@@ -236,7 +236,7 @@ This will make your prompt the color the developers of your operating system dec
 ```sh
 # I don't know how to use sed please don't get mad
 distro_color="$(cat /etc/os-release | grep 'ANSI_COLOR=' \
-    | sed 's/ANSI_COLOR="38;2;//' | sed 's/"//' | sed 's/;/,/g')"
+    | sed 's/ANSI_COLOR="\(0;\)*38;2;//' | sed 's/"//' | sed 's/;/,/g')"
 
 if [ -n "$distro_color" ]; then
     export BLAZESH_ACCENT_COLOR="$distro_color"
