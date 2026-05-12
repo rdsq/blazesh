@@ -192,7 +192,7 @@ You can change your preferred dots mode with `BLAZESH_LS` value:
 
 ## Example configurations
 
-### Insanity
+### RGB gaming RGB RGB yay gamingg
 
 ![Command prompt showing path of ~/mydir/another/one/so/many/dirs/im/insane/i/mean/imnot/im/just/showingwhat/aninsaneperson/woulddo in full and repeating ANSI rainbow](./media/insanity.jpg)
 
