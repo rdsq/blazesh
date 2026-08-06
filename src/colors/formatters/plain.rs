@@ -2,12 +2,12 @@ use super::formatter_trait::Formatter;
 use crate::colors::terminal_color::TerminalColor;
 use crate::colors::escseq::EscSeqFormat;
 
-pub struct PlainFormatter<'a> {
+pub struct PlainFormatter {
     colors: Vec<TerminalColor>,
-    escformat: &'a EscSeqFormat,
+    escformat: EscSeqFormat,
 }
 
-impl <'a>Formatter<'a> for PlainFormatter<'a> {
+impl Formatter for PlainFormatter {
     fn format_str(&self, text: &str) -> String {
         let num_items = self.colors.len();
         if num_items == 0 {
@@ -48,8 +48,8 @@ impl <'a>Formatter<'a> for PlainFormatter<'a> {
     }
 }
 
-impl <'a>PlainFormatter<'a> {
-    pub fn from_conf(conf: &str, escformat: &'a EscSeqFormat) -> Option<Self> {
+impl PlainFormatter {
+    pub fn from_conf(conf: &str, escformat: EscSeqFormat) -> Option<Self> {
         let mut res: Vec<TerminalColor> = Vec::new();
         let sp = conf.split_whitespace();
         for chunk in sp {

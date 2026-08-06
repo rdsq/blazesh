@@ -6,14 +6,14 @@ use crate::colors::{
 };
 use rgb::RGB8;
 
-pub struct GradientFormatter<'a> {
+pub struct GradientFormatter {
     pub colors: Vec<RGB8>,
     pub interval: Option<f32>,
     pub offset: f64,
-    pub escformat: &'a EscSeqFormat,
+    pub escformat: EscSeqFormat,
 }
 
-impl <'a>Formatter<'a> for GradientFormatter<'a> {
+impl Formatter for GradientFormatter {
     fn format_str(&self, text: &str) -> String {
         if text.len() == 1 {
             return format!(
@@ -45,8 +45,8 @@ impl <'a>Formatter<'a> for GradientFormatter<'a> {
     }
 }
 
-impl <'a>GradientFormatter<'a> {
-    pub fn from_conf(conf: &str, escformat: &'a EscSeqFormat) -> Option<Self> {
+impl GradientFormatter {
+    pub fn from_conf(conf: &str, escformat: EscSeqFormat) -> Option<Self> {
         let mut sp = conf.split_whitespace();
         sp.next(); // skip `gradient` keyword
         let mut interval = None;

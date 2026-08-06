@@ -3,7 +3,7 @@ use crate::colors::escseq::EscSeqFormat;
 use super::formatters::{formatter_trait, gradient, plain, no_format};
 use rgb::RGB8;
 
-pub fn get_formatter<'a>(escformat: &'a EscSeqFormat) -> Box<dyn formatter_trait::Formatter<'a> + 'a> {
+pub fn get_formatter(escformat: EscSeqFormat) -> Box<dyn formatter_trait::Formatter> {
     if let Ok(custom) = env::var("BLAZESH_ACCENT_COLOR") {
         if custom.to_lowercase() == "none" {
             return Box::new(no_format::NoFormatter::new());

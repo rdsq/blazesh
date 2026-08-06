@@ -1,4 +1,4 @@
-#[derive(Debug, Clone, clap::ValueEnum)]
+#[derive(Debug, Clone, Copy, clap::ValueEnum)]
 pub enum EscSeqFormat {
     Bash,
     Zsh,

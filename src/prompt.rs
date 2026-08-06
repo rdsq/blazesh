@@ -26,11 +26,11 @@ pub fn prompt(args: Prompt) {
         .unwrap_or_else(|_| "<unknown>".to_string());
 
     let git_status = git::show::show_git_status(&args.escformat);
-    let formatter = get_formatter(&args.escformat);
+    let formatter = get_formatter(args.escformat);
     print!(
         "{}{}{} {}{}{}",
         non_default_shell_component(&args.escformat),
-        if &args.exit_code == "0" { "".to_string() } else { exit_codes::format_code(&args.escformat, &args.exit_code) },
+        if &args.exit_code == "0" { "".to_string() } else { exit_codes::format_code(args.escformat, &args.exit_code) },
         format!("{}{}", args.escformat.esc("1m"), formatter.format_str(
             &path_display::path_display_wrapper(&cwd),
         )),
