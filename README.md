@@ -2,6 +2,10 @@
 
 It is a shell prompt made in Rust. Minimalist, dynamically configurable, a little opinionated
 
+> [!NOTE]
+> This project has been abandoned and replaced by [uzsp](https://codeberg.org/rdsq/uzsp),
+> which is basically the same thing, but in Zig and with new features
+
 ## Why
 
 1. As a fun thing
